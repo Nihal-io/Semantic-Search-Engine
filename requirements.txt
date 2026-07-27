@@ -1,0 +1,21 @@
+# Scene understanding
+open_clip_torch>=3.0
+torch>=2.0
+
+# Face detection + identity
+deepface>=0.0.100
+opencv-python>=4.8
+tf-keras>=2.16          # DeepFace needs the tf.keras 2.x API that Keras 3 removed
+
+# Clustering faces into people
+scikit-learn>=1.4
+
+# Index + serving
+numpy>=1.24
+pillow>=10.0
+fastapi>=0.110
+uvicorn>=0.27
+pydantic>=2.0
+
+# Tests
+pytest>=8.0

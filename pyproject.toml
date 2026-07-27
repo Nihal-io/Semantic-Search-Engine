@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "semantic-photo-search"
+version = "0.1.0"
+description = "Search a photo library by face and scene together"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "open_clip_torch>=3.0",
+    "torch>=2.0",
+    "deepface>=0.0.100",
+    "opencv-python>=4.8",
+    "tf-keras>=2.16",
+    "scikit-learn>=1.4",
+    "numpy>=1.24",
+    "pillow>=10.0",
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+heic = ["pillow-heif>=0.16"]
+
+[project.scripts]
+ss = "ss.__main__:main"
+
+[tool.setuptools]
+packages = ["ss", "ss.encoders", "ss.providers"]
+
+[tool.setuptools.package-data]
+ss = ["web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semantic Photo Search</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="brand-icon">
+        <circle cx="10.5" cy="10.5" r="6.5"></circle>
+        <line x1="15.5" y1="15.5" x2="21" y2="21"></line>
+      </svg>
+      <span>Photo Search</span>
+    </div>
+
+    <div class="searchwrap">
+      <input id="search" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Try &ldquo;Nihal at a beach&rdquo;, &ldquo;sunset&rdquo;, or a name&hellip;">
+      <button id="clear" class="clear" hidden aria-label="Clear search">&times;</button>
+    </div>
+
+    <button id="people-btn" class="ghost">People</button>
+  </header>
+
+  <div id="banner" class="banner" hidden>
+    <div class="banner-text"><span id="banner-msg">Indexing&hellip;</span></div>
+    <div class="bar"><div id="bar-fill" class="bar-fill"></div></div>
+    <span id="banner-count" class="banner-count"></span>
+  </div>
+
+  <div id="parsebar" class="parsebar" hidden></div>
+  <div id="note" class="note" hidden></div>
+
+  <main>
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" hidden></div>
+    <div id="sentinel" class="sentinel"></div>
+  </main>
+
+  <!-- Face labelling -->
+  <aside id="people-panel" class="panel" hidden>
+    <div class="panel-head">
+      <h2>People</h2>
+      <button id="people-close" class="ghost" aria-label="Close">&times;</button>
+    </div>
+    <div class="panel-body">
+      <section id="named-section" hidden>
+        <h3>Named</h3>
+        <div id="named-list" class="named-list"></div>
+      </section>
+      <section>
+        <h3>Unnamed groups</h3>
+        <p class="hint">Name a group once and every photo of that person becomes
+           searchable by name.</p>
+        <div id="cluster-list" class="cluster-list"></div>
+      </section>
+    </div>
+  </aside>
+  <div id="scrim" class="scrim" hidden></div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" hidden>
+    <button class="lb-close" aria-label="Close">&times;</button>
+    <button class="lb-prev" aria-label="Previous">&#8249;</button>
+    <img id="lb-img" alt="">
+    <button class="lb-next" aria-label="Next">&#8250;</button>
+    <div id="lb-caption" class="lb-caption"></div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

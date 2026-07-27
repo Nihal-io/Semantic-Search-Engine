@@ -1,0 +1,426 @@
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --surface-2: #eceef2;
+  --text: #14161a;
+  --muted: #666e7a;
+  --border: #dfe3e9;
+  --accent: #2f6fed;
+  --accent-soft: #e6efff;
+  --shadow: 0 1px 3px rgba(16, 20, 28, .10), 0 8px 24px rgba(16, 20, 28, .06);
+  --radius: 12px;
+  --topbar-h: 62px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115;
+    --surface: #171a20;
+    --surface-2: #1f242c;
+    --text: #e8eaee;
+    --muted: #939caa;
+    --border: #272d36;
+    --accent: #6ea0ff;
+    --accent-soft: #1b2740;
+    --shadow: 0 1px 3px rgba(0, 0, 0, .5), 0 8px 24px rgba(0, 0, 0, .35);
+  }
+}
+
+* { box-sizing: border-box; }
+
+/* The [hidden] attribute is only `display: none` in the UA stylesheet, so any
+   author rule setting `display` beats it. Every overlay here (.banner, .panel,
+   .lightbox, .parsebar) sets one, which left them all painted on top of the
+   grid despite being marked hidden. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ------------------------------------------------------------------ topbar */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 18px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+
+.brand-icon {
+  width: 20px; height: 20px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+}
+
+.searchwrap { position: relative; flex: 1; max-width: 620px; margin: 0 auto; }
+
+#search {
+  width: 100%;
+  height: 40px;
+  padding: 0 38px 0 15px;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+#search::-webkit-search-cancel-button { display: none; }
+#search:focus {
+  background: var(--bg);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.clear {
+  position: absolute;
+  right: 8px; top: 50%;
+  transform: translateY(-50%);
+  width: 26px; height: 26px;
+  display: grid; place-items: center;
+  font-size: 19px; line-height: 1;
+  color: var(--muted);
+  background: none; border: 0; border-radius: 50%;
+  cursor: pointer;
+}
+.clear:hover { background: var(--surface-2); color: var(--text); }
+
+.ghost {
+  height: 36px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ghost:hover { background: var(--surface); }
+
+/* ------------------------------------------------------------------ banner */
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 20px;
+  background: var(--accent-soft);
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+}
+.banner-text { white-space: nowrap; }
+.banner-count { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.bar {
+  flex: 1;
+  height: 5px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width .4s ease;
+}
+.bar-fill.indeterminate {
+  width: 35%;
+  animation: slide 1.3s ease-in-out infinite;
+}
+@keyframes slide {
+  0%   { margin-left: -35%; }
+  100% { margin-left: 100%; }
+}
+
+/* -------------------------------------------------------------- parse chips */
+
+.parsebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 11px;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 999px;
+}
+.chip.scene {
+  background: var(--surface);
+  border-color: var(--border);
+}
+.chip button {
+  width: 17px; height: 17px;
+  display: grid; place-items: center;
+  font-size: 14px; line-height: 1;
+  color: var(--muted);
+  background: none; border: 0; border-radius: 50%;
+  cursor: pointer;
+}
+.chip button:hover { background: color-mix(in srgb, var(--text) 12%, transparent); color: var(--text); }
+
+.note {
+  margin: 12px 20px 0;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+}
+
+/* -------------------------------------------------------------------- grid */
+
+main { padding: 16px 20px 60px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.cell {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  /* Fade in only once the bytes land, so the grid does not flash grey boxes. */
+  transition: transform .16s ease;
+}
+.cell:hover { transform: scale(1.017); }
+.cell img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.cell img.loaded { opacity: 1; }
+
+.cell .badge {
+  position: absolute;
+  left: 7px; bottom: 7px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity .16s;
+}
+.cell:hover .badge { opacity: 1; }
+.badge span {
+  padding: 2px 7px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(12, 15, 20, .72);
+  backdrop-filter: blur(4px);
+  border-radius: 5px;
+}
+
+.empty {
+  padding: 70px 20px;
+  text-align: center;
+  color: var(--muted);
+}
+.empty h2 { margin: 0 0 6px; font-size: 17px; color: var(--text); font-weight: 600; }
+.empty p { margin: 0; font-size: 14px; }
+
+.sentinel { height: 40px; }
+
+/* ------------------------------------------------------------------- panel */
+
+.scrim {
+  position: fixed; inset: 0;
+  z-index: 40;
+  background: rgba(8, 10, 14, .45);
+}
+
+.panel {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  z-index: 50;
+  width: min(430px, 100vw);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border-left: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.panel-head h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.panel-head .ghost { width: 32px; padding: 0; font-size: 20px; }
+
+.panel-body { flex: 1; overflow-y: auto; padding: 18px; }
+.panel-body h3 {
+  margin: 0 0 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.panel-body section + section { margin-top: 26px; }
+.hint { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+
+.named-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.person-pill {
+  padding: 6px 12px;
+  font-size: 13.5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.person-pill:hover { border-color: var(--accent); }
+.person-pill b { font-weight: 600; }
+.person-pill span { color: var(--muted); margin-left: 5px; font-size: 12.5px; }
+
+.cluster {
+  padding: 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.cluster + .cluster { margin-top: 11px; }
+.cluster-list { display: flex; flex-direction: column; }
+
+.faces { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.faces img {
+  width: 54px; height: 54px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.cluster-meta { font-size: 12.5px; color: var(--muted); margin-bottom: 9px; }
+
+.name-row { display: flex; gap: 7px; }
+.name-row input {
+  flex: 1;
+  height: 34px;
+  padding: 0 11px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+}
+.name-row input:focus { border-color: var(--accent); }
+.name-row button {
+  height: 34px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.name-row button:disabled { opacity: .5; cursor: default; }
+
+/* ---------------------------------------------------------------- lightbox */
+
+.lightbox {
+  position: fixed; inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: rgba(6, 8, 12, .93);
+}
+.lightbox img {
+  max-width: 92vw;
+  max-height: 86vh;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.lb-caption {
+  position: absolute;
+  bottom: 18px; left: 50%;
+  transform: translateX(-50%);
+  max-width: 80vw;
+  padding: 7px 14px;
+  font-size: 13px;
+  color: #e9ecf1;
+  background: rgba(20, 24, 32, .8);
+  border-radius: 999px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lightbox button {
+  position: absolute;
+  display: grid; place-items: center;
+  color: #fff;
+  background: rgba(255, 255, 255, .09);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background .15s;
+}
+.lightbox button:hover { background: rgba(255, 255, 255, .2); }
+.lb-close { top: 18px; right: 18px; width: 40px; height: 40px; font-size: 24px; }
+.lb-prev, .lb-next { top: 50%; margin-top: -26px; width: 52px; height: 52px; font-size: 32px; }
+.lb-prev { left: 18px; }
+.lb-next { right: 18px; }
+
+@media (max-width: 640px) {
+  .topbar { gap: 10px; padding: 0 12px; }
+  .brand span { display: none; }
+  main { padding: 12px 12px 50px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; }
+  .lb-prev, .lb-next { width: 42px; height: 42px; font-size: 26px; }
+}
